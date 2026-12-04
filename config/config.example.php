@@ -5,5 +5,5 @@ return [
     'db_name'  => 'boutique',
     'db_user'  => 'root',
     'db_pass'  => '',          // vide par défaut sous XAMPP
-    'base_url' => 'http://localhost/boutique-tli2/',
+    'base_url' => 'http://localhost/Online-Shop/',
 ];
