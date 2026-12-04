@@ -37,4 +37,12 @@ abstract class Controller
     {
         return $_SERVER['REQUEST_METHOD'] === 'POST';
     }
+
+
+        // Range un message dans la session ; il s'affichera sur la page suivante
+    protected function flash(string $type, string $message): void
+    {
+        // $type = 'success' (vert), 'danger' (rouge), 'warning' (orange)
+        $_SESSION['flash'] = ['type' => $type, 'message' => $message];
+    }
 }
