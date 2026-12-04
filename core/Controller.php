@@ -22,4 +22,19 @@ abstract class Controller
         header("Location: $url");
         exit;
     }
+
+
+        // À appeler au début de chaque page réservée à l'admin
+    protected function requireAdmin(): void
+    {
+        if (empty($_SESSION['admin_id'])) {
+            $this->redirect('index.php?controller=admin&action=login');
+        }
+    }
+
+    // Vrai si le formulaire a été envoyé (et pas juste affiché)
+    protected function isPost(): bool
+    {
+        return $_SERVER['REQUEST_METHOD'] === 'POST';
+    }
 }
