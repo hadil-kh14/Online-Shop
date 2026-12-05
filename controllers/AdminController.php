@@ -48,9 +48,16 @@ class AdminController extends Controller
     }
 
     // index.php?controller=admin&action=dashboard
-    public function dashboard(): void
+        public function dashboard(): void
     {
-        $this->requireAdmin();   // le garde : pas connecté, pas d'accès
-        $this->render('admin/dashboard', ['titre' => 'Tableau de bord'], 'admin');
+        $this->requireAdmin();
+        $stats = new StatistiqueModel();
+
+        $this->render('admin/dashboard', [
+            'titre'      => 'Tableau de bord',
+            'resume'     => $stats->resume(),
+            'stockFaible' => $stats->stockFaible(),
+            'commandes'  => $stats->dernieresCommandes(),
+        ], 'admin');
     }
 }
