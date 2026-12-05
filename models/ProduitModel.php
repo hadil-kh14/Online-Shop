@@ -45,6 +45,81 @@ class ProduitModel extends Model
         $stmt->execute([$reference]);
     }
 
+
+
+        // ================= FRONT OFFICE =================
+
+    // Début de requête commun : produit + nom de sa catégorie
+    private const SELECT_AVEC_CATEGORIE =
+        'SELECT p.*, c.nom AS nom_categorie
+         FROM produit p
+         LEFT JOIN categorie c ON c.code = p.code_categorie';
+
+    // Produits visibles par les clients, éventuellement filtrés par catégorie
+    public function findDisponibles(?int $codeCategorie = null): array
+    {
+        $sql = self::SELECT_AVEC_CATEGORIE . ' WHERE p.disponible = 1';
+        $params = [];
+
+        if ($codeCategorie !== null) {
+            $sql .= ' AND p.code_categorie = ?';     // .= ajoute du texte à la fin
+            $params[] = $codeCategorie;
+        }
+        $sql .= ' ORDER BY p.reference DESC';
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
+        return $stmt->fetchAll();
+    }
+
+    // Les produits en promo (pour l'accueil)
+    public function findPromos(int $limite = 4): array
+    {
+        $stmt = $this->db->prepare(
+            self::SELECT_AVEC_CATEGORIE . ' WHERE p.disponible = 1 AND p.en_promo = 1
+             ORDER BY p.reference DESC LIMIT ?'
+        );
+        $stmt->bindValue(1, $limite, PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
+    // Les derniers produits ajoutés (pour l'accueil)
+    public function findNouveautes(int $limite = 8): array
+    {
+        $stmt = $this->db->prepare(
+            self::SELECT_AVEC_CATEGORIE . ' WHERE p.disponible = 1
+             ORDER BY p.created_at DESC, p.reference DESC LIMIT ?'
+        );
+        $stmt->bindValue(1, $limite, PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
+    // Un produit avec le nom de sa catégorie (pour la page détail)
+    public function findDetail(int $reference): ?array
+    {
+        $stmt = $this->db->prepare(self::SELECT_AVEC_CATEGORIE . ' WHERE p.reference = ?');
+        $stmt->execute([$reference]);
+        return $stmt->fetch() ?: null;
+    }
+
+    // Autres produits de la même catégorie, sauf le produit affiché
+    public function findSimilaires(int $codeCategorie, int $saufReference, int $limite = 4): array
+    {
+        $stmt = $this->db->prepare(
+            self::SELECT_AVEC_CATEGORIE . ' WHERE p.disponible = 1
+             AND p.code_categorie = ? AND p.reference <> ?
+             ORDER BY RAND() LIMIT ?'
+        );
+        $stmt->bindValue(1, $codeCategorie, PDO::PARAM_INT);
+        $stmt->bindValue(2, $saufReference, PDO::PARAM_INT);
+        $stmt->bindValue(3, $limite, PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
+
     // Prépare les valeurs dans le format attendu par la base
     private function parametres(array $p): array
     {
