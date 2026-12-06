@@ -18,8 +18,10 @@ class ProduitController extends Controller
     public function liste(): void
     {
         $this->render('produit/liste', [
-            'titre'    => 'Produits',
-            'produits' => $this->model->findAll(),
+            'titre'                => 'Produits',
+            'produits'             => $this->model->findAll(),
+            'categories'           => $this->categorieModel->findAll(),   // pour le filtre
+            'recherchePlaceholder' => 'Rechercher un produit...',
         ], 'admin');
     }
 

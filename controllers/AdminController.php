@@ -37,7 +37,7 @@ class AdminController extends Controller
             'titre'  => 'Connexion admin',
             'erreur' => $erreur,
             'email'  => $email ?? '',
-        ]);
+        ], 'auth');  // Utilise le layout auth.php au lieu de front
     }
 
     // index.php?controller=admin&action=logout
@@ -58,6 +58,7 @@ class AdminController extends Controller
             'resume'     => $stats->resume(),
             'stockFaible' => $stats->stockFaible(),
             'commandes'  => $stats->dernieresCommandes(),
+            'ca'          => $stats->caSemaine(),  // Chiffre d'affaires par jour sur les 7 derniers jours
         ], 'admin');
     }
 }
