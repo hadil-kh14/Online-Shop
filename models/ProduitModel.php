@@ -120,6 +120,59 @@ class ProduitModel extends Model
     }
 
 
+        /**
+     * Recherche multi-critères (pour l'API).
+     * $filtres peut contenir : q, categorie, promo, prix_min, prix_max, tri
+     */
+    public function rechercher(array $filtres): array
+    {
+        // Le prix réellement payé : prix promo si en promo, sinon prix normal
+        $prixFinal = '(CASE WHEN p.en_promo = 1 THEN p.prix_promo ELSE p.prix END)';
+
+        $conditions = ['p.disponible = 1'];   // toujours : seulement les produits visibles
+        $params = [];
+
+        if (!empty($filtres['q'])) {
+            // LIKE '%robe%' = "contient robe" ; on cherche dans le nom du produit ET de la catégorie
+            $conditions[] = '(p.designation LIKE ? OR c.nom LIKE ?)';
+            $params[] = '%' . $filtres['q'] . '%';
+            $params[] = '%' . $filtres['q'] . '%';
+        }
+        if (!empty($filtres['categorie'])) {
+            $conditions[] = 'p.code_categorie = ?';
+            $params[] = (int) $filtres['categorie'];
+        }
+        if (!empty($filtres['promo'])) {
+            $conditions[] = 'p.en_promo = 1';
+        }
+        if (isset($filtres['prix_min'])) {
+            $conditions[] = "$prixFinal >= ?";
+            $params[] = (float) $filtres['prix_min'];
+        }
+        if (isset($filtres['prix_max'])) {
+            $conditions[] = "$prixFinal <= ?";
+            $params[] = (float) $filtres['prix_max'];
+        }
+
+        // Le tri ne peut PAS passer par un "?" : on utilise une liste blanche
+        $tris = [
+            'prix_asc'   => "$prixFinal ASC",
+            'prix_desc'  => "$prixFinal DESC",
+            'nom'        => 'p.designation ASC',
+            'nouveautes' => 'p.created_at DESC, p.reference DESC',
+        ];
+        $ordre = $tris[$filtres['tri'] ?? ''] ?? $tris['nouveautes'];   // tri inconnu = nouveautés
+
+        $sql = self::SELECT_AVEC_CATEGORIE
+             . ' WHERE ' . implode(' AND ', $conditions)
+             . ' ORDER BY ' . $ordre;
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
+        return $stmt->fetchAll();
+    }
+
+
     // Prépare les valeurs dans le format attendu par la base
     private function parametres(array $p): array
     {
