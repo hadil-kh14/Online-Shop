@@ -15,6 +15,7 @@ class CategorieController extends Controller
         $this->render('categorie/liste', [
             'titre'      => 'Catégories',
             'categories' => $this->model->findAll(),
+            'recherchePlaceholder' => 'Rechercher une catégorie...',
         ], 'admin');
     }
 

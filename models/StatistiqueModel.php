@@ -27,7 +27,7 @@ class StatistiqueModel extends Model
     public function stockFaible(int $seuil = 5): array
     {
         $stmt = $this->db->prepare(
-            'SELECT reference, designation, quantite_stock
+            'SELECT reference, designation, quantite_stock, photo
              FROM produit
              WHERE quantite_stock <= ?
              ORDER BY quantite_stock ASC'
@@ -50,5 +50,34 @@ class StatistiqueModel extends Model
         $stmt->bindValue(1, $nombre, PDO::PARAM_INT);
         $stmt->execute();
         return $stmt->fetchAll();
+    }
+
+
+
+        // Chiffre d'affaires par jour sur les 7 derniers jours (pour le graphique)
+    public function caSemaine(): array
+    {
+        $stmt = $this->db->query(
+            "SELECT DATE(date_commande) AS jour, SUM(total) AS ca
+             FROM commande
+             WHERE statut IN ('validée', 'livrée')
+               AND date_commande >= CURDATE() - INTERVAL 6 DAY
+             GROUP BY DATE(date_commande)"
+        );
+        // FETCH_KEY_PAIR donne un tableau simple : ['2026-12-05' => 140.00, ...]
+        $parJour = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
+
+        $noms = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
+        $labels = [];
+        $valeurs = [];
+
+        // On parcourt les 7 jours, du plus ancien à aujourd'hui,
+        // pour que les jours SANS commande apparaissent aussi (à 0)
+        for ($i = 6; $i >= 0; $i--) {
+            $date = date('Y-m-d', strtotime("-$i day"));
+            $labels[]  = $noms[(int) date('w', strtotime($date))];
+            $valeurs[] = (float) ($parJour[$date] ?? 0);
+        }
+        return ['labels' => $labels, 'valeurs' => $valeurs];
     }
 }
