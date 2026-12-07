@@ -82,11 +82,13 @@ class AdminCommandeController extends Controller
     /** Retourne null si OK, sinon le message d'erreur. */
     private function envoyerMail(array $commande, array $lignes, string $date): ?string
     {
-        $autoload = __DIR__ . '/../vendor/autoload.php';
-        if (!file_exists($autoload)) {
-            return 'PHPMailer non installé (composer require phpmailer/phpmailer).';
+        $dir = __DIR__ . '/../libs/PHPMailer/';
+        if (!file_exists($dir . 'PHPMailer.php')) {
+            return 'PHPMailer non installé (dossier libs/PHPMailer).';
         }
-        require_once $autoload;
+        require_once $dir . 'Exception.php';
+        require_once $dir . 'PHPMailer.php';
+        require_once $dir . 'SMTP.php';
         $c = require __DIR__ . '/../config/config.php';
 
         $liste = '';
@@ -111,11 +113,11 @@ class AdminCommandeController extends Controller
             $m->isHTML(true);
             $m->Subject = 'Votre commande n°' . $commande['id'] . ' est validée';
             $m->Body    = '<p>Bonjour ' . htmlspecialchars($commande['prenom']) . ',</p>'
-                        . '<p>Votre commande n°' . (int) $commande['id'] . ' a été validée.</p>'
-                        . '<ul>' . $liste . '</ul>'
-                        . '<p><strong>Total : ' . number_format($commande['total'], 2, ',', ' ') . ' DT</strong></p>'
-                        . '<p>Livraison prévue le <strong>' . $dateFr . '</strong> à l\'adresse : '
-                        . htmlspecialchars($commande['adresse']) . '.</p><p>Merci de votre confiance !</p>';
+                . '<p>Votre commande n°' . (int) $commande['id'] . ' a été validée.</p>'
+                . '<ul>' . $liste . '</ul>'
+                . '<p><strong>Total : ' . number_format($commande['total'], 2, ',', ' ') . ' DT</strong></p>'
+                . '<p>Livraison prévue le <strong>' . $dateFr . '</strong> à l\'adresse : '
+                . htmlspecialchars($commande['adresse']) . '.</p><p>Merci de votre confiance !</p>';
             $m->send();
             return null;
         } catch (MailException $e) {
