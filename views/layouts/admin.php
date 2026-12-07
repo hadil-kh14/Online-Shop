@@ -7,7 +7,7 @@ $menu = [
     ['admin',     'dashboard', 'bi-house-door-fill', 'Tableau de bord'],
     ['categorie', 'liste',     'bi-grid-fill',       'Catégories'],
     ['produit',   'liste',     'bi-box-seam-fill',   'Produits'],
-    ['commande',  'liste',     'bi-cart-fill',       'Commandes'],
+    ['adminCommande',  'liste',     'bi-cart-fill',       'Commandes'],
 ];
 $initiale = strtoupper(substr($_SESSION['admin_email'] ?? 'A', 0, 1));
 
