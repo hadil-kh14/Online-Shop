@@ -1,6 +1,6 @@
-<!-- Bannière -->
+<!-- Bannière : dégradé aux couleurs du thème (theme.css) -->
 <div class="p-5 mb-5 rounded-4 text-white"
-     style="background: linear-gradient(135deg, #C2185B, #6A1B9A);">
+     style="background: linear-gradient(135deg, var(--c-fonce), var(--c-mid) 55%, var(--c));">
     <h1 class="display-5 fw-bold">Nouvelle collection</h1>
     <p class="fs-5 mb-4">Robes, ensembles, hijabs et accessoires : trouvez votre style.</p>
     <a href="index.php?controller=catalogue&action=index" class="btn btn-light btn-lg">Découvrir le catalogue</a>

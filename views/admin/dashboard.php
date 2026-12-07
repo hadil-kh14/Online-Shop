@@ -5,7 +5,7 @@ $couleurStatut = ['en attente' => 'warning', 'validée' => 'primary', 'livrée' 
 $cartes = [
     ['Produits',   $resume['produits'],   'c-violet', 'bi-box-seam-fill', 'bi-bag-fill',  'index.php?controller=produit&action=liste'],
     ['Catégories', $resume['categories'], 'c-bleu',   'bi-grid-fill',     'bi-folder-fill','index.php?controller=categorie&action=liste'],
-    ['Clients',    $resume['clients'],    'c-vert',   'bi-people-fill',   'bi-people-fill', null],
+    ['Clients',    $resume['clients'],    'c-vert',   'bi-people-fill',   'bi-people-fil-l', null],
     ['Commandes',  $resume['commandes'],  'c-orange', 'bi-cart-fill',     'bi-cart-fill',   'index.php?controller=commande&action=liste'],
 ];
 ?>
@@ -155,7 +155,7 @@ new Chart(document.getElementById('graphe-ca'), {
             tooltip: { callbacks: { label: c => c.parsed.y.toFixed(2) + ' DT' } }
         },
         scales: {
-            x: { grid: { display: false }, ticks: { color: '#e3d9ff' } },
+            x: { grid: { display: false }, ticks: { color: 'rgba(255,255,255,.85)' } },
             y: { display: false, beginAtZero: true }
         }
     }

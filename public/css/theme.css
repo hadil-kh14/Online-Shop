@@ -1,0 +1,46 @@
+/* ==========================================================
+   THÈME DU SITE : BLEU MARINE
+   Couleur de base prélevée sur ta photo : #001138
+   Pour changer de couleur plus tard, modifie SEULEMENT ce bloc.
+   ========================================================== */
+:root {
+    --c-fonce: #001138;            /* ton bleu marine (menu, dégradés, titres) */
+    --c-mid:   #0a2a6b;            /* bleu marine un peu plus clair (fin du menu) */
+    --c:       #1e47a6;            /* bleu d'accent (boutons, liens, élément actif) */
+    --c-rgb:   30, 71, 166;        /* la même couleur en R, V, B (pour les ombres) */
+
+    --c-fond:  #f1f4fa;            /* fond des pages */
+    --c-pale:  #e1e8f7;            /* zones claires (en-têtes de tableau, tuiles) */
+    --c-pale2: #c9d6ef;            /* bordures, survols */
+
+    --c-texte: #0b1530;            /* texte principal */
+    --c-gris:  #5b6b8a;            /* texte secondaire */
+}
+
+/* ----- On fait suivre la palette à Bootstrap (liens, boutons bleus, champs) ----- */
+:root {
+    --bs-link-color: var(--c);
+    --bs-link-color-rgb: var(--c-rgb);
+    --bs-link-hover-color: var(--c-fonce);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--c);                  --bs-btn-border-color: var(--c);
+    --bs-btn-hover-bg: var(--c-fonce);      --bs-btn-hover-border-color: var(--c-fonce);
+    --bs-btn-active-bg: var(--c-fonce);     --bs-btn-active-border-color: var(--c-fonce);
+    --bs-btn-disabled-bg: var(--c);         --bs-btn-disabled-border-color: var(--c);
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--c);               --bs-btn-border-color: var(--c);
+    --bs-btn-hover-bg: var(--c);            --bs-btn-hover-border-color: var(--c);
+    --bs-btn-active-bg: var(--c);           --bs-btn-active-border-color: var(--c);
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--c);
+    box-shadow: 0 0 0 .25rem rgba(var(--c-rgb), .2);
+}
+.form-check-input:checked { background-color: var(--c); border-color: var(--c); }
+.list-group {
+    --bs-list-group-active-bg: var(--c);
+    --bs-list-group-active-border-color: var(--c);
+}
