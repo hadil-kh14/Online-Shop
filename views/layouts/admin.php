@@ -7,7 +7,7 @@ $menu = [
     ['admin',     'dashboard', 'bi-house-door-fill', 'Tableau de bord'],
     ['categorie', 'liste',     'bi-grid-fill',       'Catégories'],
     ['produit',   'liste',     'bi-box-seam-fill',   'Produits'],
-    ['commande',  'liste',     'bi-cart-fill',       'Commandes'],
+    ['adminCommande',  'liste',     'bi-cart-fill',       'Commandes'],
 ];
 $initiale = strtoupper(substr($_SESSION['admin_email'] ?? 'A', 0, 1));
 
@@ -67,7 +67,7 @@ $enAttente = (int) Database::getConnection()
             </div>
 
             <div class="topbar-right">
-                <a href="index.php?controller=commande&action=liste" class="topbar-bell" title="Commandes en attente">
+                <a href="index.php?controller=adminCommande&action=liste" class="topbar-bell" title="Commandes en attente">
                     <i class="bi bi-bell-fill"></i>
                     <?php if ($enAttente > 0): ?><span class="bell-badge"><?= $enAttente ?></span><?php endif; ?>
                 </a>
