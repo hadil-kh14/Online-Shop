@@ -40,7 +40,7 @@ class ClientController extends Controller
             }
         }
 
-        $this->render('client/register', ['titre' => 'Inscription', 'old' => $old, 'errors' => $errors]);
+        $this->render('client/register', ['titre' => 'Inscription', 'old' => $old, 'errors' => $errors], 'auth');
     }
 
     // index.php?controller=client&action=login
@@ -66,7 +66,7 @@ class ClientController extends Controller
             $error = 'E-mail ou mot de passe incorrect.';
         }
 
-        $this->render('client/login', ['titre' => 'Connexion', 'error' => $error, 'email' => $email]);
+        $this->render('client/login', ['titre' => 'Connexion', 'error' => $error, 'email' => $email], 'auth');
     }
 
     public function logout(): void

@@ -1,0 +1,82 @@
+@import url("theme.css");
+
+/* ==========================================================
+   PARTIE NOUR : commandes, panier, mes commandes
+   Utilise uniquement les variables de theme.css
+   ========================================================== */
+
+/* ----- Pastilles de statut (admin + client) ----- */
+.statut {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 14px; border-radius: 999px;
+    font-size: .85rem; font-weight: 600;
+}
+.statut-attente { background: #fff0d9; color: #b25e00; }
+.statut-validee { background: var(--c-pale); color: var(--c-fonce); }
+.statut-livree  { background: #e3f8ec; color: #17803f; }
+
+/* ----- Admin : détail d'une commande ----- */
+.info-bloc { line-height: 1.8; color: var(--c-texte); }
+.info-bloc .info-titre {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; margin-bottom: 10px;
+}
+.info-bloc .info-titre i { color: var(--c); }
+.info-bloc hr { border-color: var(--c-pale); }
+.total-ligne td { font-weight: 800; font-size: 1.1rem; }
+.form-livraison { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-top: 18px; }
+.form-livraison .grow { flex: 1; min-width: 180px; }
+.form-livraison label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 6px; }
+.form-livraison input[type=date] {
+    width: 100%; padding: 11px 14px;
+    border: 1px solid var(--c-pale2); border-radius: 12px; background: #fff;
+}
+.btn-vert {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 13px 24px; border: 0; border-radius: 14px; cursor: pointer;
+    color: #fff; font-weight: 600;
+    background: linear-gradient(90deg, #17803f, #1f9d55);
+    box-shadow: 0 10px 22px rgba(31, 157, 85, .35);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.btn-vert:hover { transform: translateY(-4px); box-shadow: 0 16px 30px rgba(31, 157, 85, .5); }
+
+/* ----- Site client : panier ----- */
+.page-titre { font-weight: 800; color: var(--c-fonce); margin-bottom: 20px; }
+.panier-table {
+    background: #fff; border-radius: 20px; overflow: hidden;
+    box-shadow: 0 6px 18px rgba(var(--c-rgb), .1);
+    border-collapse: separate; border-spacing: 0;
+}
+.panier-table thead th { background: var(--c-pale); border: 0; padding: 16px; color: var(--c-texte); }
+.panier-table td { padding: 14px 16px; border-top: 1px solid var(--c-pale); }
+.panier-table img { width: 60px; height: 60px; object-fit: cover; border-radius: 12px; }
+.panier-total { font-size: 1.6rem; color: var(--c-fonce); }
+.panier-vide { background: #fff; border-radius: 20px; padding: 40px; text-align: center; color: var(--c-gris);
+               box-shadow: 0 6px 18px rgba(var(--c-rgb), .08); }
+
+/* ----- Site client : Mes commandes ----- */
+.cmd-card {
+    background: #fff; border-radius: 20px; margin-bottom: 20px; overflow: hidden;
+    box-shadow: 0 6px 18px rgba(var(--c-rgb), .1);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.cmd-card:hover { transform: translateY(-5px); box-shadow: 0 16px 30px rgba(var(--c-rgb), .2); }
+.cmd-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    padding: 16px 22px; background: var(--c-pale);
+}
+.cmd-num { font-weight: 800; color: var(--c-fonce); }
+.cmd-date { color: var(--c-gris); font-size: .9rem; margin-left: 10px; }
+.cmd-body { padding: 18px 22px; }
+.cmd-ligne { display: flex; align-items: center; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--c-pale); }
+.cmd-ligne:last-of-type { border-bottom: 0; }
+.cmd-ligne img, .cmd-nophoto { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; background: var(--c-pale); }
+.cmd-ligne .nom { flex: 1; font-weight: 600; }
+.cmd-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 12px; color: var(--c-gris); }
+.cmd-foot strong { color: var(--c-fonce); font-size: 1.1rem; }
+
+/* ----- Barre de navigation client (thème bleu marine) ----- */
+.nav-theme { background: linear-gradient(90deg, var(--c-fonce), var(--c-mid)); }
+.nav-theme .nav-link { transition: transform .2s; }
+.nav-theme .nav-link:hover { transform: translateY(-2px); }
