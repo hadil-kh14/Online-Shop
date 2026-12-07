@@ -67,7 +67,7 @@ $enAttente = (int) Database::getConnection()
             </div>
 
             <div class="topbar-right">
-                <a href="index.php?controller=commande&action=liste" class="topbar-bell" title="Commandes en attente">
+                <a href="index.php?controller=adminCommande&action=liste" class="topbar-bell" title="Commandes en attente">
                     <i class="bi bi-bell-fill"></i>
                     <?php if ($enAttente > 0): ?><span class="bell-badge"><?= $enAttente ?></span><?php endif; ?>
                 </a>
