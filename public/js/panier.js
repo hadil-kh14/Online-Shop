@@ -64,8 +64,8 @@
     if (!zone) return;
 
     if (!data.lignes.length) {
-      zone.innerHTML = '<div class="alert alert-info">Votre panier est vide. ' +
-        '<a href="index.php">Continuer mes achats</a></div>';
+      zone.innerHTML = '<div class="panier-vide">Votre panier est vide.<br>' +
+        '<a class="btn btn-primary mt-3" href="index.php">Continuer mes achats</a></div>';
       return;
     }
 
@@ -86,13 +86,13 @@
 
     const bouton = connecte
       ? `<form method="post" action="index.php?controller=panier&action=valider">
-           <button class="btn btn-warning btn-lg">Valider la commande</button></form>`
-      : `<a class="btn btn-warning btn-lg" href="index.php?controller=client&action=login">
+           <button class="btn btn-primary btn-lg">Valider la commande</button></form>`
+      : `<a class="btn btn-primary btn-lg" href="index.php?controller=client&action=login">
            Se connecter pour commander</a>`;
 
     zone.innerHTML = `
       <div class="table-responsive">
-        <table class="table align-middle bg-white shadow-sm">
+        <table class="table align-middle panier-table">
           <thead><tr><th></th><th>Produit</th><th>Prix</th><th>Quantité</th><th>Montant</th><th></th></tr></thead>
           <tbody>${lignes}</tbody>
         </table>
@@ -100,7 +100,7 @@
       <div class="d-flex justify-content-between align-items-center">
         <button class="btn btn-outline-secondary btn-vider">Vider le panier</button>
         <div class="text-end">
-          <div class="fs-4 mb-2">Total : <strong>${dt(data.total)}</strong></div>
+          <div class="panier-total mb-2">Total : <strong>${dt(data.total)}</strong></div>
           ${bouton}
         </div>
       </div>`;
