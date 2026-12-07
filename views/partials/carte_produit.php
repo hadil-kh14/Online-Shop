@@ -1,3 +1,4 @@
+<?php /** @var array $p */ ?> 
 <?php
 // Prix réellement payé + pourcentage de réduction
 $enPromo    = (bool) $p['en_promo'];

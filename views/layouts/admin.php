@@ -1,3 +1,4 @@
+<?php /** @var string $content */ ?>
 <?php
 // Quelle page est ouverte ? (pour allumer le bon bouton du menu)
 $ctl = $_GET['controller'] ?? 'admin';
