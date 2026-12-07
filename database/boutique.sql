@@ -105,3 +105,4 @@ CREATE TABLE ligne_commande (
     ON DELETE RESTRICT
 
 ) ENGINE=InnoDB;
++

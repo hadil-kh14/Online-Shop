@@ -1,6 +1,8 @@
 <?php
 session_start();   // nécessaire pour la connexion admin et le panier
 
+date_default_timezone_set('Africa/Tunis'); // pour que date() et date_create() donnent l'heure de Tunis 
+
 require __DIR__ . '/config/Database.php';
 require __DIR__ . '/core/Model.php';
 require __DIR__ . '/core/Controller.php';

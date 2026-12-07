@@ -16,6 +16,15 @@
     ?>
 
     <main class="container my-4">
+
+        <?php if (!empty($_SESSION['flash'])): ?>
+            <div class="alert alert-<?= $_SESSION['flash']['type'] ?> alert-dismissible fade show">
+                <?= htmlspecialchars($_SESSION['flash']['message']) ?>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            <?php unset($_SESSION['flash']); // affiché une fois, puis effacé ?>
+        <?php endif; ?>
+
         <?= $content ?>   <!-- ici s'affiche la vue -->
     </main>
 

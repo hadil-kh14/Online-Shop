@@ -37,6 +37,10 @@ VALUES
 ('Sac élégant', 5, 75.00, 'sac1.jpg', TRUE, FALSE, NULL, 5);
 
 
+INSERT INTO admin (email, password_hash)
+VALUES ('admin@shop.tn', '$2y$10$1soj5LgndCoJXIge37RM2OaMRGhA15QFnZ1Wd97jYhS50Y1pmdsmC');
+
+
 SELECT * FROM categorie;
 SELECT * FROM produit;
 SELECT * FROM admin;
