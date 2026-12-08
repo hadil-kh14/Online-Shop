@@ -22,14 +22,14 @@ class CommandeModel extends Model
             $sel = $this->db->prepare(
                 'SELECT reference, designation, quantite_stock, disponible,
                         IF(en_promo = 1, prix_promo, prix) AS prix_final
-                 FROM produit WHERE reference = ? FOR UPDATE'
+                 FROM produit WHERE reference = ? FOR UPDATE' // on verrouille les lignes produit pour éviter les conflits de stock
             );
 
             $lignes = [];
             $total  = 0.0;
             foreach ($panier as $ref => $qte) {
-                $sel->execute([(int) $ref]);
-                $p = $sel->fetch();
+                $sel->execute([(int) $ref]); // on récupère les informations du produit avec la référence donnée
+                $p = $sel->fetch(); // on récupère les informations du produit sous forme de tableau associatif 
                 if (!$p || !$p['disponible']) {
                     throw new RuntimeException("Un produit de votre panier n'est plus disponible.");
                 }
@@ -59,12 +59,14 @@ class CommandeModel extends Model
             }
 
             $this->db->commit();
-            return $idCommande;
+            return $idCommande; //on la retourne dans le controller pour l'afficher dans le message flash
         } catch (Throwable $e) {
             $this->db->rollBack();
             throw $e;
         }
     }
+    //cette methode a pour but de créer une commande dans la base de données en utilisant une transaction. Elle prend en paramètre l'identifiant du client et un tableau associatif représentant le panier. La méthode vérifie d'abord si le panier est vide et lance une exception si c'est le cas. Ensuite, elle commence une transaction et prépare une requête pour récupérer les informations des produits dans le panier avec un verrouillage des lignes pour éviter les conflits de stock. Elle vérifie ensuite la disponibilité et la quantité en stock de chaque produit, calcule le total de la commande, insère la commande dans la table "commande", puis insère les lignes de commande dans la table "ligne_commande" et met à jour les quantités en stock des produits. Enfin, elle valide la transaction et retourne l'identifiant de la commande créée. Si une erreur se produit à n'importe quelle étape, elle annule la transaction et relance l'exception.
+    // le verouillage des lignes produit avec "FOR UPDATE" est important pour éviter que deux commandes ne modifient le stock en même temps et provoquent des incohérences.
 
     // ---------- Côté client ----------
     public function parClient(int $idClient): array

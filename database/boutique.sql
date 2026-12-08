@@ -62,7 +62,7 @@ CREATE TABLE client (
 
 
 -- =====================================
--- 5. TABLE COMMANDE
+-- 5. TABLE COMMANDE CLIENT 
 -- =====================================
 CREATE TABLE commande (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -82,7 +82,7 @@ CREATE TABLE commande (
 
 
 -- =====================================
--- 6. TABLE LIGNE_COMMANDE
+-- 6. TABLE LIGNE_COMMANDE ADMIN
 -- =====================================
 CREATE TABLE ligne_commande (
     id_commande INT NOT NULL,
