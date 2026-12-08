@@ -18,7 +18,7 @@ class CommandeController extends ClientAreaController
     }
 
     // ===================== CÔTÉ ADMIN =====================
-    // index.php?controller=commande&action=liste
+    // index.php?controller=adminCommande&action=liste
     public function liste(): void
     {
         $this->requireAdmin();
@@ -31,7 +31,7 @@ class CommandeController extends ClientAreaController
         ], 'admin');
     }
 
-    // index.php?controller=commande&action=detail&id=5
+    // index.php?controller=adminCommande&action=detail&id=5
     public function detail(): void
     {
         $this->requireAdmin();

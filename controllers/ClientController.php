@@ -41,6 +41,9 @@ class ClientController extends Controller
         }
 
         $this->render('client/register', ['titre' => 'Inscription', 'old' => $old, 'errors' => $errors], 'auth');
+        //auth in render() est le nom du layout à utiliser pour la vue d'inscription. Cela signifie que la vue d'inscription sera affichée à l'intérieur du layout "auth", qui est probablement un layout spécifique pour les pages d'authentification (connexion et inscription). Le layout "auth" peut contenir des éléments communs tels que l'en-tête, le pied de page, ou des styles spécifiques pour les pages d'authentification.
+        //render() prend par defaut le layout "front" si on ne lui passe pas de paramètre. Donc ici, on utilise le layout "auth" pour la vue d'inscription.
+        //layout "auth" est probablement défini dans le fichier "views/layouts/auth.php", qui contient la structure HTML de base pour les pages d'authentification, comme l'inclusion des fichiers CSS et JavaScript nécessaires, ainsi que la mise en page générale.
     }
 
     // index.php?controller=client&action=login
@@ -60,8 +63,8 @@ class ClientController extends Controller
                 $_SESSION['client_nom'] = $client['prenom'];
                 $this->flash('success', 'Bienvenue ' . $client['prenom'] . ' !');
                 $this->redirect(empty($_SESSION['panier'])
-                    ? 'index.php'
-                    : 'index.php?controller=panier&action=index');
+                    ? 'index.php' //continuer mes achats -> vers lacceil boutique
+                    : 'index.php?controller=panier&action=index') ;// si le panier est vide, on va à l'accueil, sinon on va au panier;
             }
             $error = 'E-mail ou mot de passe incorrect.';
         }
@@ -72,6 +75,7 @@ class ClientController extends Controller
     public function logout(): void
     {
         unset($_SESSION['client_id'], $_SESSION['client_nom']);
+        // On peut aussi faire session_destroy() pour supprimer toute la session, mais ici on ne veut supprimer que les informations de connexion du client.
         $this->flash('success', 'Vous êtes déconnecté.');
         $this->redirect('index.php');
     }
